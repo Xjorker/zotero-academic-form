@@ -1,0 +1,37 @@
+{
+  "name": "resume-form-filler-extension",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "简历模板对齐填表：保存简历文档 → 解析为内置固定模板 → 与网申表单字段对齐填充",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build && vite build --config vite.content.config.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
+    "test:llm": "node --experimental-strip-types scripts/test-llm.ts",
+    "test:extract": "node --experimental-strip-types scripts/test-extract.ts",
+    "test:align": "node --experimental-strip-types scripts/test-align.ts",
+    "test:smoke": "node scripts/smoke-extension.mjs",
+    "test:e2e": "node scripts/e2e-fill.mjs"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.5.6",
+    "@langchain/langgraph": "^1.8.1",
+    "@langchain/langgraph-checkpoint": "^1.2.3",
+    "mammoth": "^1.13.1",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@crxjs/vite-plugin": "^3.0.0",
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "playwright-core": "^1.66.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

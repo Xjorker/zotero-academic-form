@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>网申表单（测试页）</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 760px; margin: 24px auto; }
+      fieldset { margin-bottom: 16px; }
+      .row { display: flex; gap: 12px; align-items: center; margin: 8px 0; }
+      label { min-width: 140px; }
+      input, select, textarea { flex: 1; padding: 4px 6px; }
+      .block { border: 1px solid #ddd; padding: 8px; margin: 8px 0; }
+    </style>
+  </head>
+  <body>
+    <h1>校园招聘网申（测试页）</h1>
+
+    <fieldset>
+      <legend>基本信息</legend>
+      <div class="row"><label for="name">姓名</label><input id="name" name="name" type="text" required /></div>
+      <div class="row"><label for="email">电子邮箱</label><input id="email" name="email" type="email" required /></div>
+      <div class="row"><label for="phone">手机号码</label><input id="phone" name="phone" type="tel" required /></div>
+      <div class="row">
+        <span>性别</span>
+        <label><input type="radio" name="gender" value="male" /> 男</label>
+        <label><input type="radio" name="gender" value="female" /> 女</label>
+      </div>
+      <div class="row"><label for="birth">出生日期</label><input id="birth" name="birth" type="date" /></div>
+      <div class="row">
+        <label for="political">政治面貌</label>
+        <select id="political" name="political">
+          <option value="">请选择</option>
+          <option value="ccp">中共党员</option>
+          <option value="cylc">共青团员</option>
+          <option value="masses">群众</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="degree">最高学历</label>
+        <select id="degree" name="degree">
+          <option value="">请选择</option>
+          <option value="bachelor">本科</option>
+          <option value="master">硕士研究生</option>
+          <option value="phd">博士研究生</option>
+        </select>
+      </div>
+      <div class="row"><label for="idcard">身份证号</label><input id="idcard" name="idcard" type="text" /></div>
+      <div class="row"><label for="codehost">代码托管平台地址</label><input id="codehost" name="codehost" type="text" /></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>教育经历</legend>
+      <div class="block">
+        <div class="row"><label for="edu1-school">学校名称</label><input id="edu1-school" name="edu1_school" type="text" /></div>
+        <div class="row"><label for="edu1-major">专业名称</label><input id="edu1-major" name="edu1_major" type="text" /></div>
+        <div class="row"><label for="edu1-start">入学时间</label><input id="edu1-start" name="edu1_start" type="month" /></div>
+        <div class="row"><label for="edu1-end">毕业时间</label><input id="edu1-end" name="edu1_end" type="month" /></div>
+      </div>
+      <div class="block">
+        <div class="row"><label for="edu2-school">学校名称</label><input id="edu2-school" name="edu2_school" type="text" /></div>
+        <div class="row"><label for="edu2-major">专业名称</label><input id="edu2-major" name="edu2_major" type="text" /></div>
+        <div class="row"><label for="edu2-start">入学时间</label><input id="edu2-start" name="edu2_start" type="month" /></div>
+        <div class="row"><label for="edu2-end">毕业时间</label><input id="edu2-end" name="edu2_end" type="month" /></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>实习经历</legend>
+      <div class="block">
+        <div class="row"><label for="intern1-company">实习单位</label><input id="intern1-company" name="intern1_company" type="text" /></div>
+        <div class="row"><label for="intern1-position">实习岗位</label><input id="intern1-position" name="intern1_position" type="text" /></div>
+        <div class="row"><label for="intern1-desc">工作内容</label><textarea id="intern1-desc" name="intern1_desc" rows="3"></textarea></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>其他</legend>
+      <div class="row"><label for="selfintro">自我评价</label><textarea id="selfintro" name="selfintro" rows="4"></textarea></div>
+      <div class="row">
+        <span>是否接受加班</span>
+        <label><input type="radio" name="overtime" value="yes" /> 是</label>
+        <label><input type="radio" name="overtime" value="no" /> 否</label>
+      </div>
+      <div class="row"><label><input id="agree" type="checkbox" /> 本人承诺以上信息真实</label></div>
+    </fieldset>
+
+    <button type="button" id="submit">提交申请</button>
+  </body>
+</html>

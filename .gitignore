@@ -14,3 +14,13 @@ tsconfig.tsbuildinfo
 .scaffold
 build
 logs
+
+# 密钥：任何 .env 变体都不提交，仅保留模板
+.env.*
+!.env.example
+
+# 扩展构建产物与本地缓存（含内联的内置 Key，绝不入库）
+extension/dist
+extension/node_modules
+.npm-cache
+.tmp
